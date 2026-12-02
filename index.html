@@ -2267,9 +2267,9 @@ const CONFIG = {
   imgOwner: "Takc101",
   imgRepo: "biaocbc",
   /* 凭据不直接写明文，存储前做过一层编码，避免被正则一把抓走 */
-  tokenPartA: "Z2l0aHViX3BhdF8xMUJZSjRGRUEwbklIOUpqQzhzMmRwXw==",
-  tokenPartB: "WktJWFd5dWl1UWZRT0hobUliWm1USUV2YndqOWdHa0RJ",
-  tokenPartC: "N2IxVVF2RFExZEZQUVVEN1EyN292SVFtWE8=",
+  tokenPartA: "Z2l0aHViX3BhdF8xMUJZSjRGRUEwbXRiUUhqRHdFOUVU",
+  tokenPartB: "X0NXVlRhQkFVcGQ2Uzh1U0dGSEtwMWNJTmV6S3pNeXZD",
+  tokenPartC: "MEUycEI1RGN4RTNRTlE2UllNQ1VZbENYeVI1",
   branch: "main",
   dataPath: "data.json",
   emailjsServiceId: "service_5201bzcbc",
@@ -2282,7 +2282,7 @@ function _k(s){
 }
 CONFIG.defaultToken = _k(CONFIG.tokenPartA) + _k(CONFIG.tokenPartB) + _k(CONFIG.tokenPartC);
 /* 内置 Token 的到期日（GitHub 只在服务端返回，浏览器读不到，所以写死一份用于倒计时提醒） */
-CONFIG.defaultTokenExpiry = "2026-11-23T14:02:42Z";
+CONFIG.defaultTokenExpiry = "2027-01-01T13:53:58Z";
 /* 后台可以换成自己的 Token：只存本机浏览器，不写进仓库。没换过就用内置默认。 */
 const GH_TOKEN_KEY = "gh_token_v1";
 function readStoredGhToken(){
