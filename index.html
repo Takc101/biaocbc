@@ -1389,7 +1389,7 @@ html[data-skin="glass"] .dock-item .ico-box{transition:transform .32s cubic-bezi
 .publish-tip.ban{background:color-mix(in srgb, var(--danger), transparent 92%);color:var(--danger);border-color:color-mix(in srgb, var(--danger), transparent 70%)}
 
 /* ---------- 风格切换卡片（设置页 / 我的页入口） ---------- */
-.skin-switch{display:flex;gap:10px}
+.skin-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .skin-opt{
   flex:1;border:1.5px solid var(--border);border-radius:16px;background:transparent;
   padding:12px 10px 11px;cursor:pointer;text-align:left;color:var(--text);font-family:var(--font-ui);
@@ -1410,6 +1410,14 @@ html[data-skin="glass"] .dock-item .ico-box{transition:transform .32s cubic-bezi
 .skin-thumb.glass i:nth-child(1){top:7px;width:54%}
 .skin-thumb.glass i:nth-child(2){top:22px;right:20px}
 .skin-thumb.glass i:nth-child(3){top:37px;width:40%}
+.skin-thumb.p5{background:#0a0a0c;border-color:#000}
+.skin-thumb.p5::before{content:"";position:absolute;inset:-20% -40%;background:repeating-linear-gradient(-52deg,transparent 0 9px,rgba(230,0,18,.9) 9px 15px)}
+.skin-thumb.p5 i{position:absolute;left:8px;height:8px;background:#f6f1e7;border:1.5px solid #000;transform:skewX(-12deg);box-shadow:2px 2px 0 rgba(230,0,18,.85)}
+.skin-thumb.p5 i:nth-child(1){top:9px;width:56%}
+.skin-thumb.p5 i:nth-child(2){top:23px;right:14px;width:44%;background:#e60012;border-color:#000;box-shadow:none}
+.skin-thumb.p5 i:nth-child(3){top:37px;width:38%}
+/* 三个风格并排：窄屏也放得下 */
+@media(max-width:420px){.skin-switch{gap:7px}.skin-opt{padding:10px 8px 9px}.skin-opt .skin-name{font-size:12.5px}.skin-opt .skin-desc{font-size:10px;line-height:1.35}}
 
 /* 减少动效 */
 @media(prefers-reduced-motion:reduce){
@@ -1462,6 +1470,452 @@ html[data-skin="glass"] .dock-item .ico-box{transition:transform .32s cubic-bezi
 .cover-preset{height:64px;border-radius:12px;border:2px solid transparent;cursor:pointer;position:relative;overflow:hidden}
 .cover-preset.on{border-color:var(--text)}
 .cover-preset span{position:absolute;left:7px;bottom:5px;font-size:10.5px;color:#fff;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* ============================================================
+   P5 怪盗皮肤 —— 红 / 黑 / 纸，硬边斜切
+   只做视觉层：不改数据、不改布局结构
+   ============================================================ */
+html[data-skin="p5"]{
+  --p5-red:#e60012; --p5-red-hi:#ff2230; --p5-ink:#08080a;
+  --p5-paper:#f6f1e7; --p5-paper-2:#eae2d1;
+  --bg:#0a0a0c; --card:#f6f1e7; --text:#ffffff; --border:rgba(255,255,255,.16);
+  --primary:#e60012; --primary-soft:rgba(230,0,18,.18);
+  --danger:#ff2230; --ok:#f6f1e7; --muted:#a3a3ab;
+  --card-bg:#f6f1e7; --card-border:#08080a;
+  --nav-bg:#08080a; --nav-text:#8e8e97; --nav-active:#ffffff;
+  --btn-active:#e60012; --btn-active-text:#ffffff;
+  --btn-inactive:rgba(255,255,255,.08); --btn-inactive-text:#d8d8de;
+  --appbar-bg:#08080a; --surface-2:rgba(8,8,10,.055);
+  --sk-hl:rgba(255,255,255,.5); --blur-amount:0px;
+  --shadow-sm:2px 2px 0 rgba(8,8,10,.9);
+  --shadow-md:4px 4px 0 rgba(8,8,10,.92);
+  --shadow-lg:6px 6px 0 rgba(8,8,10,.94);
+  --r-sm:2px; --r-md:2px; --r-lg:3px; --r-xl:4px;
+}
+html[data-skin="p5"] body{background:#050506 !important;color:#fff}
+html[data-skin="p5"] ::selection{background:#e60012;color:#fff}
+
+/* 主容器：黑底 + 红晕 + 斜纹 + 网点 */
+html[data-skin="p5"] .app{
+  background-color:#0a0a0c;
+  background-image:
+    radial-gradient(circle at 92% 2%, rgba(230,0,18,.30), transparent 42%),
+    radial-gradient(circle at 0% 96%, rgba(230,0,18,.16), transparent 40%),
+    repeating-linear-gradient(-52deg, rgba(255,255,255,.028) 0 2px, transparent 2px 11px),
+    radial-gradient(rgba(255,255,255,.055) 1px, transparent 1.4px);
+  background-size:auto,auto,auto,9px 9px;
+  background-attachment:fixed;
+  box-shadow:0 0 0 1px rgba(255,255,255,.06),0 24px 70px -24px rgba(0,0,0,.9);
+}
+
+/* 顶栏：黑条 + 底部危险条纹 */
+html[data-skin="p5"] .appbar{
+  background:#08080a !important;
+  border-bottom:3px solid #e60012 !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+}
+html[data-skin="p5"] .appbar-brand{gap:9px}
+html[data-skin="p5"] #brandText{
+  font-style:italic;font-weight:900;letter-spacing:-.02em;color:#fff;
+  -webkit-text-stroke:.5px rgba(0,0,0,.6);
+  text-shadow:2.5px 2.5px 0 #e60012;
+  transform:skewX(-6deg);display:inline-block;
+}
+html[data-skin="p5"] .appbar-title{
+  color:#fff;font-style:italic;font-weight:900;letter-spacing:-.01em;
+  text-shadow:2px 2px 0 rgba(230,0,18,.85);
+}
+html[data-skin="p5"] .brand-mark{
+  background:#e60012 !important;color:#fff !important;
+  border:2px solid #08080a;border-radius:1px;
+  transform:rotate(-9deg) skewX(-6deg);
+  box-shadow:2px 2px 0 #08080a;
+}
+html[data-skin="p5"] .icon-btn{color:#dcdce2;border-radius:1px}
+html[data-skin="p5"] .icon-btn:active{transform:translate(2px,2px);color:#e60012}
+
+/* 小标题：红色竖切块 + 斜体 */
+html[data-skin="p5"] .section-head h2{
+  color:#fff;font-style:italic;font-weight:900;letter-spacing:-.01em;
+  position:relative;padding-left:13px;
+}
+html[data-skin="p5"] .section-head h2::before{
+  content:"";position:absolute;left:0;top:14%;bottom:14%;width:6px;
+  background:#e60012;transform:skewX(-14deg);box-shadow:2px 2px 0 rgba(230,0,18,.35);
+}
+html[data-skin="p5"] .section-head .section-sub{color:#a3a3ab}
+
+/* 纸面卡片：米白 + 黑边 + 硬投影，内部变量改回深色 */
+html[data-skin="p5"] .card,
+html[data-skin="p5"] .post,
+html[data-skin="p5"] .rows,
+html[data-skin="p5"] .profile-card,
+html[data-skin="p5"] .music-panel,
+html[data-skin="p5"] .modal-box,
+html[data-skin="p5"] .comment-original-post,
+html[data-skin="p5"] .skin-opt{
+  background:#f6f1e7 !important;
+  border:2px solid #08080a !important;
+  border-radius:2px !important;
+  box-shadow:5px 5px 0 #08080a !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  --text:#141416; --muted:#5a5a63; --border:rgba(8,8,10,.17);
+  --surface-2:rgba(8,8,10,.05); --card-bg:#f6f1e7; --card-border:#08080a;
+  color:#141416;
+}
+html[data-skin="p5"] .post{position:relative;overflow:hidden}
+/* 卡片左上角红色三角贴标 */
+html[data-skin="p5"] .post::after{
+  content:"";position:absolute;left:0;top:0;width:0;height:0;
+  border-top:22px solid #e60012;border-right:22px solid transparent;
+  pointer-events:none;
+}
+html[data-skin="p5"] .post .muted,
+html[data-skin="p5"] .post .post-time,
+html[data-skin="p5"] .post .meta{color:#5a5a63}
+
+/* 按钮：斜切角 + 红底白字 + 硬阴影 */
+html[data-skin="p5"] .btn{
+  border-radius:1px !important;border:2px solid #08080a !important;
+  background:#e60012 !important;color:#fff !important;
+  box-shadow:4px 4px 0 #08080a !important;
+  font-style:italic;font-weight:900;letter-spacing:.02em;
+  clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  text-shadow:1px 1px 0 rgba(0,0,0,.28);
+  transition:transform .07s ease,box-shadow .07s ease;
+}
+html[data-skin="p5"] .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 #08080a !important}
+html[data-skin="p5"] .btn-ghost{
+  background:#f6f1e7 !important;color:#08080a !important;text-shadow:none;
+}
+html[data-skin="p5"] .btn-ghost:active{transform:translate(4px,4px);box-shadow:0 0 0 #08080a !important}
+html[data-skin="p5"] .btn-danger{background:#08080a !important;color:#fff !important;border-color:#e60012 !important}
+html[data-skin="p5"] .btn[disabled],html[data-skin="p5"] .btn:disabled{
+  opacity:1;background:#ded6c6 !important;color:#6b6b73 !important;
+  border-color:#08080a !important;box-shadow:2px 2px 0 #08080a !important;
+  text-shadow:none;
+}
+html[data-skin="p5"] .dialog-ico{
+  background:#e60012 !important;color:#fff !important;
+  border:2px solid #08080a;border-radius:1px;
+  box-shadow:3px 3px 0 #08080a;transform:rotate(-4deg);
+}
+html[data-skin="p5"] .dialog-ico .ico{color:#fff}
+html[data-skin="p5"] .modal-sub{color:#5a5a63}
+html[data-skin="p5"] .modal-wx-img{border:2px solid #08080a;border-radius:1px}
+
+/* 输入框：白纸黑框，聚焦红框 */
+html[data-skin="p5"] .input,
+html[data-skin="p5"] textarea.input,
+html[data-skin="p5"] .search,
+html[data-skin="p5"] .search-entry,
+html[data-skin="p5"] select{
+  background:#fff !important;color:#111 !important;
+  border:2px solid #08080a !important;border-radius:2px !important;
+  box-shadow:3px 3px 0 rgba(8,8,10,.9) !important;
+  font-weight:600;
+}
+html[data-skin="p5"] .input:focus,
+html[data-skin="p5"] textarea.input:focus,
+html[data-skin="p5"] .search:focus-within{
+  border-color:#e60012 !important;box-shadow:3px 3px 0 #e60012 !important;outline:none;
+}
+html[data-skin="p5"] .input::placeholder,
+html[data-skin="p5"] textarea.input::placeholder{color:#8b8b93}
+html[data-skin="p5"] .search-entry-text{color:#6b6b73}
+
+/* 筛选 chip */
+html[data-skin="p5"] .fchip,
+html[data-skin="p5"] .chip{
+  background:#f6f1e7 !important;color:#141416 !important;
+  border:2px solid #08080a !important;border-radius:1px !important;
+  font-weight:800;font-style:italic;
+  box-shadow:2px 2px 0 #08080a;
+}
+html[data-skin="p5"] .fchip.active,
+html[data-skin="p5"] .chip.active,
+html[data-skin="p5"] .chip[aria-pressed="true"]{
+  background:#e60012 !important;color:#fff !important;border-color:#08080a !important;
+  box-shadow:2px 2px 0 #08080a !important;
+}
+
+/* 底部导航：黑条 + 红色选中斜块 */
+html[data-skin="p5"] .dock{
+  background:#08080a !important;
+  border:2px solid #08080a !important;
+  border-radius:2px !important;
+  box-shadow:0 -4px 0 #e60012,0 -18px 34px -22px rgba(0,0,0,.9) !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+}
+html[data-skin="p5"] .dock-item{
+  color:#8e8e97;font-weight:800;font-style:italic;border-radius:1px;
+  transition:transform .08s ease,color .12s;
+}
+html[data-skin="p5"] .dock-item.active{color:#fff}
+html[data-skin="p5"] .dock-item.active .ico-box{
+  background:#e60012;color:#fff;border-radius:1px;
+  transform:skewX(-10deg);
+  box-shadow:2px 2px 0 rgba(0,0,0,.6);
+}
+html[data-skin="p5"] .dock-item:active{transform:translateY(2px)}
+html[data-skin="p5"] .dock-fab{
+  background:#e60012 !important;color:#fff !important;
+  border:2px solid #08080a;border-radius:1px !important;
+  box-shadow:3px 3px 0 #08080a !important;
+  transform:skewX(-8deg);
+}
+html[data-skin="p5"] .dock-fab:active{transform:skewX(-8deg) translate(3px,3px);box-shadow:0 0 0 #08080a !important}
+html[data-skin="p5"] .dock-badge{background:#e60012;color:#fff;border:1.5px solid #08080a;border-radius:1px}
+
+/* 头像 / 排名 */
+html[data-skin="p5"] .avatar{
+  background:#f6f1e7 !important;color:#08080a !important;
+  border:2px solid #08080a;border-radius:1px !important;
+  box-shadow:2px 2px 0 #e60012 !important;
+  font-weight:900;font-style:italic;
+}
+html[data-skin="p5"] .profile-avatar{
+  background:#e60012 !important;color:#fff !important;
+  border:2px solid #08080a !important;border-radius:1px !important;
+  box-shadow:3px 3px 0 #08080a !important;
+}
+html[data-skin="p5"] .rank-num{
+  background:#08080a !important;color:#fff !important;
+  border:0 !important;border-radius:1px !important;box-shadow:2px 2px 0 #e60012 !important;
+  font-style:italic;font-weight:900;
+}
+html[data-skin="p5"] .rank-num.r1{background:#e60012 !important;color:#fff !important}
+
+/* 弹层 */
+html[data-skin="p5"] .modal-overlay{background:rgba(4,4,6,.74);backdrop-filter:blur(2px)}
+html[data-skin="p5"] .modal-title{
+  color:#08080a;font-weight:900;font-style:italic;letter-spacing:-.01em;
+}
+html[data-skin="p5"] .modal-box{overflow:hidden;position:relative}
+html[data-skin="p5"] .modal-box::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:6px;
+  background:repeating-linear-gradient(45deg,#e60012 0 10px,#08080a 10px 20px);
+}
+
+/* 全屏页（设置 / 自定 UI / 详情）：米白纸 + 黑边 */
+html[data-skin="p5"] .fullsheet{background:rgba(5,5,6,.5)}
+html[data-skin="p5"] .fullsheet-inner{
+  background:#f6f1e7 !important;
+  border-left:3px solid #08080a;border-right:3px solid #08080a;
+  border-radius:0 !important;
+  color:#141416;
+  --text:#141416; --muted:#5a5a63; --border:rgba(8,8,10,.17);
+  --surface-2:rgba(8,8,10,.05); --card-bg:#f6f1e7; --card-border:#08080a;
+}
+html[data-skin="p5"] .sheet-head{
+  background:#08080a !important;
+  border-bottom:3px solid #e60012 !important;
+}
+html[data-skin="p5"] .sheet-head-title{color:#fff;font-style:italic;font-weight:900;text-shadow:2px 2px 0 #e60012}
+html[data-skin="p5"] .sheet-head-sub{color:#a3a3ab}
+html[data-skin="p5"] .back-btn{color:#fff !important;background:transparent;border-radius:1px}
+html[data-skin="p5"] .back-btn:active{transform:translate(2px,2px)}
+html[data-skin="p5"] .customize-section-title{
+  color:#e60012;font-style:italic;font-weight:900;letter-spacing:.01em;
+  padding-left:11px;border-left:5px solid #e60012;background:none;
+}
+html[data-skin="p5"] .sheet-body .card{box-shadow:4px 4px 0 #08080a !important}
+html[data-skin="p5"] .hint{color:#5a5a63}
+html[data-skin="p5"] .skin-opt .skin-name{color:#141416}
+html[data-skin="p5"] .skin-opt .skin-desc{color:#5a5a63}
+html[data-skin="p5"] .skin-opt.active{border-color:#e60012 !important;box-shadow:3px 3px 0 #08080a,0 0 0 3px rgba(230,0,18,.22) !important}
+html[data-skin="p5"] .theme-item{border-radius:1px}
+html[data-skin="p5"] .theme-item.active{box-shadow:0 0 0 2px #08080a,3px 3px 0 #e60012 !important}
+html[data-skin="p5"] .color-swatch{border-radius:1px;border:2px solid #08080a}
+html[data-skin="p5"] .color-swatch.active{box-shadow:0 0 0 2px #e60012 !important}
+
+/* 提示条 */
+html[data-skin="p5"] .toast{
+  background:#08080a !important;color:#fff !important;
+  border:2px solid #e60012 !important;border-radius:1px !important;
+  font-weight:800;font-style:italic;
+  box-shadow:4px 4px 0 rgba(230,0,18,.6) !important;
+}
+html[data-skin="p5"] .toast.err{background:#e60012 !important;border-color:#08080a !important;box-shadow:4px 4px 0 #08080a !important}
+
+/* 音乐浮球 / 面板 */
+html[data-skin="p5"] .music-toggle{
+  border:2px solid #08080a !important;border-radius:2px !important;
+  box-shadow:3px 3px 0 #e60012 !important;
+  transform:rotate(-6deg);
+}
+html[data-skin="p5"] .music-toggle:active{transform:rotate(-6deg) translate(3px,3px);box-shadow:0 0 0 #e60012 !important}
+html[data-skin="p5"] .music-toggle .music-toggle-ico{color:#fff}
+html[data-skin="p5"] .music-disc{
+  background:#e60012 !important;color:#fff !important;
+  border:2px solid #08080a !important;border-radius:1px !important;
+  box-shadow:2px 2px 0 #08080a !important;
+}
+html[data-skin="p5"] .music-panel .music-title{color:#08080a;font-weight:900;font-style:italic}
+
+/* 个人主页大图：红黑斜切 */
+html[data-skin="p5"] .profile-cover{
+  background:
+    repeating-linear-gradient(-55deg,#e60012 0 22px,#08080a 22px 44px) !important;
+  filter:contrast(1.05);
+}
+html[data-skin="p5"] .up-cover{
+  background:repeating-linear-gradient(-55deg,#e60012 0 20px,#08080a 20px 40px) !important;
+}
+
+/* 主题圆点 → 方形 */
+html[data-skin="p5"] .theme-circle{border-radius:1px;border:2px solid #08080a}
+html[data-skin="p5"] .theme-item.active .theme-circle{border-color:#08080a;box-shadow:0 0 0 2px #08080a,3px 3px 0 #e60012}
+
+/* 添加到主屏提示卡 */
+html[data-skin="p5"] .bqA2hs{
+  background:#f6f1e7 !important;border:2px solid #08080a !important;
+  border-radius:2px !important;box-shadow:6px 6px 0 #08080a !important;color:#141416;
+}
+html[data-skin="p5"] .bqA2hs-body b{color:#08080a;font-style:italic;font-weight:900}
+html[data-skin="p5"] .bqA2hs-body span{color:#5a5a63}
+html[data-skin="p5"] .bqA2hs-ico{background:#e60012;border-radius:1px;color:#fff;box-shadow:2px 2px 0 #08080a}
+html[data-skin="p5"] .bqA2hs-ok{
+  background:#e60012 !important;color:#fff !important;
+  border:2px solid #08080a;border-radius:1px;
+  font-weight:900;font-style:italic;box-shadow:3px 3px 0 #08080a;
+}
+html[data-skin="p5"] .bqA2hs-x{color:#08080a}
+
+/* 品牌字：偶尔的故障切片 */
+html[data-skin="p5"] #brandText{animation:p5Glitch 7.5s steps(1) infinite}
+@keyframes p5Glitch{
+  0%,91%,100%{text-shadow:2.5px 2.5px 0 #e60012;transform:skewX(-6deg)}
+  92%{text-shadow:-3px 0 0 #e60012,3px 0 0 #fff;transform:skewX(-6deg) translateX(1px)}
+  94%{text-shadow:3px 0 0 #e60012,-3px 0 0 #fff;transform:skewX(-6deg) translateX(-1px)}
+  96%{text-shadow:2.5px 2.5px 0 #e60012;transform:skewX(-6deg)}
+}
+
+/* 加载 / 空态 */
+html[data-skin="p5"] .feed-loader{color:#a3a3ab}
+html[data-skin="p5"] .feed-loader .fl-spin{border-color:#2a2a30;border-top-color:#e60012}
+html[data-skin="p5"] .empty{color:#a3a3ab}
+
+/* 顶栏：品牌与页面名分栏，别挤在一起 */
+html[data-skin="p5"] .appbar{gap:9px}
+html[data-skin="p5"] .appbar-brand{flex:0 0 auto;gap:8px}
+html[data-skin="p5"] #brandText{font-size:15px;letter-spacing:.005em;-webkit-text-stroke:0;text-shadow:2px 2px 0 #e60012}
+html[data-skin="p5"] .appbar-title{
+  flex:1;min-width:0;margin-left:2px;padding-left:9px;
+  border-left:2px solid rgba(230,0,18,.6);
+  font-size:12.5px;font-weight:700;font-style:normal;letter-spacing:.03em;
+  color:#9a9aa2;text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* 发布页：提示条 / 类型按钮 */
+html[data-skin="p5"] .publish-tip,
+html[data-skin="p5"] .publish-tip.warn{
+  background:#f6f1e7 !important;color:#08080a !important;
+  border:2px solid #08080a !important;border-radius:1px !important;
+  box-shadow:3px 3px 0 #e60012 !important;font-weight:700;
+}
+html[data-skin="p5"] .publish-tip .ico{color:#e60012}
+html[data-skin="p5"] .type-opt{
+  background:#f6f1e7 !important;color:#141416 !important;
+  border:2px solid #08080a !important;border-radius:1px !important;
+  font-weight:800;font-style:italic;
+  box-shadow:2px 2px 0 #08080a;
+  transition:transform .07s,box-shadow .07s;
+}
+html[data-skin="p5"] .type-opt:active{transform:translate(2px,2px);box-shadow:0 0 0 #08080a}
+html[data-skin="p5"] .type-opt.active{
+  background:#e60012 !important;color:#fff !important;border-color:#08080a !important;
+  box-shadow:2px 2px 0 #08080a;
+}
+
+/* 我的页：封面收敛，快捷入口换硬边纸片 */
+html[data-skin="p5"] .profile-cover{
+  background:
+    radial-gradient(122% 94% at 50% 0%, rgba(8,8,10,.10), rgba(8,8,10,.84) 82%),
+    repeating-linear-gradient(-55deg,#a5000b 0 26px,#08080a 26px 56px) !important;
+}
+html[data-skin="p5"] .me-quick-item{
+  background:#f6f1e7 !important;color:#141416 !important;
+  border:2px solid #08080a !important;border-radius:2px !important;
+  box-shadow:3px 3px 0 #08080a !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  font-weight:800;font-style:italic;
+}
+html[data-skin="p5"] .me-quick-item:active{transform:translate(3px,3px);box-shadow:0 0 0 #08080a !important}
+html[data-skin="p5"] .me-quick-item .ico{color:#e60012}
+html[data-skin="p5"] .row-ico{
+  background:#e60012 !important;color:#fff !important;
+  border:2px solid #08080a;border-radius:1px;
+  box-shadow:2px 2px 0 rgba(8,8,10,.9);
+}
+html[data-skin="p5"] .row-ico .ico{color:#fff}
+html[data-skin="p5"] .row.danger .row-ico{background:#08080a !important;color:#ff2230 !important}
+html[data-skin="p5"] .row.danger .row-ico .ico{color:#ff2230}
+
+/* 排序按钮 */
+html[data-skin="p5"] .sort-btn{
+  background:#f6f1e7 !important;color:#08080a !important;
+  border:2px solid #08080a !important;border-radius:1px !important;
+  box-shadow:2px 2px 0 #08080a !important;
+  font-weight:800;font-style:italic;
+}
+html[data-skin="p5"] .sort-btn .ico{color:#e60012}
+
+/* 图片/视频改直角 */
+html[data-skin="p5"] .post img,
+html[data-skin="p5"] .post video,
+html[data-skin="p5"] .comment-original-post img{border-radius:1px !important}
+
+/* 页面切换：斜切上滑 */
+html[data-skin="p5"] .page.active{animation:p5PageIn .26s cubic-bezier(.2,.9,.2,1) both}
+@keyframes p5PageIn{
+  from{opacity:0;transform:translateY(12px) skewX(-1.4deg)}
+  to{opacity:1;transform:none}
+}
+
+/* 通用按压：硬位移 */
+html[data-skin="p5"] .post:active,
+html[data-skin="p5"] .card:active,
+html[data-skin="p5"] .skin-opt:active,
+html[data-skin="p5"] .theme-item:active,
+html[data-skin="p5"] .nickname:active{transform:translate(2px,2px)}
+
+/* 切换 P5 时的全屏斜切擦除 */
+.p5-wipe{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
+.p5-wipe i{position:absolute;top:-15%;height:130%;width:78%;display:block;
+  transform:skewX(-16deg) translateX(-160%)}
+.p5-wipe i.a{left:-14%;background:#e60012}
+.p5-wipe i.b{left:6%;background:#08080a}
+.p5-wipe b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);
+  font-style:italic;font-weight:900;font-size:clamp(28px,9vw,54px);letter-spacing:.04em;
+  color:#fff;text-shadow:4px 4px 0 #08080a;opacity:0;white-space:nowrap}
+.p5-wipe.run i.a{animation:p5WipeA .66s cubic-bezier(.72,0,.28,1) both}
+.p5-wipe.run i.b{animation:p5WipeB .66s cubic-bezier(.72,0,.28,1) .05s both}
+.p5-wipe.run b{animation:p5WipeT .66s ease both}
+@keyframes p5WipeA{
+  0%{transform:skewX(-16deg) translateX(-160%)}
+  42%{transform:skewX(-16deg) translateX(0)}
+  100%{transform:skewX(-16deg) translateX(170%)}
+}
+@keyframes p5WipeB{
+  0%{transform:skewX(-16deg) translateX(-190%)}
+  45%{transform:skewX(-16deg) translateX(0)}
+  100%{transform:skewX(-16deg) translateX(200%)}
+}
+@keyframes p5WipeT{
+  0%,30%{opacity:0;transform:translate(-50%,-50%) rotate(-4deg) scale(.86)}
+  50%{opacity:1;transform:translate(-50%,-50%) rotate(-4deg) scale(1)}
+  78%{opacity:1}
+  100%{opacity:0}
+}
+
+/* P5 里不跟随深色/浅色系统：永远是红黑 */
+html[data-skin="p5"][data-dark="1"] .card,
+html[data-skin="p5"][data-dark="1"] .post,
+html[data-skin="p5"][data-dark="1"] .rows,
+html[data-skin="p5"][data-dark="1"] .profile-card,
+html[data-skin="p5"][data-dark="1"] .modal-box,
+html[data-skin="p5"][data-dark="1"] .music-panel{background:#f6f1e7 !important;color:#141416}
 </style>
 </head>
 <body>
@@ -1472,7 +1926,7 @@ html[data-skin="glass"] .dock-item .ico-box{transition:transform .32s cubic-bezi
   <header class="appbar">
     <div class="appbar-brand" id="appbarBrand">
       <span class="brand-mark" data-ico="heart"></span>
-      <span>华中表白墙</span>
+      <span id="brandText">华中表白墙</span>
     </div>
     <div class="appbar-title" id="appbarTitle">热榜</div>
     <div class="appbar-actions">
@@ -1950,6 +2404,11 @@ html[data-skin="glass"] .dock-item .ico-box{transition:transform .32s cubic-bezi
             <div class="skin-thumb glass"><i></i><i></i><i></i></div>
             <div class="skin-name">液态玻璃</div>
             <div class="skin-desc">半透明折射，弹性动效</div>
+          </button>
+          <button class="skin-opt" data-skin-opt="p5" aria-pressed="false">
+            <div class="skin-thumb p5"><i></i><i></i><i></i></div>
+            <div class="skin-name">P5 怪盗</div>
+            <div class="skin-desc">红黑斜切，硬边冲击</div>
           </button>
         </div>
       </div>
@@ -2575,6 +3034,15 @@ function applyFontFamily(){
   const s = getCustomSettings();
   const font = getFontById(s.fontFamily || "default");
   const root = document.documentElement;
+  /* P5：正文用中黑，标题/按钮用超粗斜体，都走系统字体不依赖外链 */
+  if (currentSkin() === "p5"){
+    const P5_SANS = "'PingFang SC','Microsoft YaHei UI','Noto Sans SC','Hiragino Sans GB',system-ui,-apple-system,sans-serif";
+    const P5_DISPLAY = "'Arial Black','Impact','Haettenschweiler','PingFang SC','Microsoft YaHei UI',sans-serif";
+    document.body.style.fontFamily = P5_SANS;
+    root.style.setProperty("--font-ui", P5_SANS);
+    root.style.setProperty("--font-serif", P5_DISPLAY);
+    return;
+  }
   /* 系统黑白皮肤：正文也用雅黑，一屏宋体太像讣告 */
   const systemSkin = currentSkin() === "mono" && font.id === "default";
   document.body.style.fontFamily = systemSkin ? SANS_SYSTEM : font.css;
@@ -2721,8 +3189,45 @@ const SKIN_KEY = "ui_skin";
 function currentSkin(){ return localStorage.getItem(SKIN_KEY) || "mono"; }
 function applySkinOverrides(){
   const root = document.documentElement;
-  if (root.getAttribute("data-skin") !== "glass") return;
+  const skin = root.getAttribute("data-skin");
   const dark = root.getAttribute("data-dark") === "1";
+
+  /* P5：覆盖主题层设下的内联变量，保证红黑永远生效 */
+  if (skin === "p5"){
+    const set = (k, v) => root.style.setProperty(k, v);
+    set("--bg", "#0a0a0c");
+    set("--card", "#f6f1e7");
+    set("--text", "#ffffff");
+    set("--muted", "#a3a3ab");
+    set("--border", "rgba(255,255,255,.16)");
+    set("--primary", "#e60012");
+    set("--primary-soft", "rgba(230,0,18,.18)");
+    set("--danger", "#ff2230");
+    set("--ok", "#f6f1e7");
+    set("--card-bg", "#f6f1e7");
+    set("--card-border", "#08080a");
+    set("--nav-bg", "#08080a");
+    set("--nav-text", "#8e8e97");
+    set("--nav-active", "#ffffff");
+    set("--btn-active", "#e60012");
+    set("--btn-active-text", "#ffffff");
+    set("--btn-inactive", "rgba(255,255,255,.08)");
+    set("--btn-inactive-text", "#d8d8de");
+    set("--appbar-bg", "#08080a");
+    set("--surface-2", "rgba(8,8,10,.055)");
+    set("--sk-hl", "rgba(255,255,255,.5)");
+    set("--blur-amount", "0px");
+    set("--shadow-sm", "2px 2px 0 rgba(8,8,10,.9)");
+    set("--shadow-md", "4px 4px 0 rgba(8,8,10,.92)");
+    set("--shadow-lg", "6px 6px 0 rgba(8,8,10,.94)");
+    set("--r-sm", "2px"); set("--r-md", "2px"); set("--r-lg", "3px"); set("--r-xl", "4px");
+    root.style.colorScheme = "dark";
+    try { document.querySelector('meta[name="color-scheme"]').setAttribute("content", "dark"); } catch (e) {}
+    document.body.style.background = "#050506";
+    return;
+  }
+
+  if (skin !== "glass") return;
   /* 玻璃体需要更透的底、更强的模糊，才能透出背后的柔光 */
   root.style.setProperty("--blur-amount", "22px");
   root.style.setProperty("--card-bg", dark ? "rgba(40,43,50,.46)" : "rgba(255,255,255,.42)");
@@ -2738,14 +3243,18 @@ function applyCustomTheme(themeId){
   applyThemeBase(themeId);
   applySkinOverrides();
 }
+const SKIN_NAMES = { mono:"系统黑白", glass:"液态玻璃", p5:"P5 怪盗" };
 function setSkin(skin, opts){
+  const prev = currentSkin();
   localStorage.setItem(SKIN_KEY, skin);
   document.documentElement.setAttribute("data-skin", skin);
   applyCustomTheme(localStorage.getItem("custom_theme") || "system");
   applyFontFamily();
   syncSkinUI();
+  applyP5Brand();
+  if (skin === "p5" && prev !== "p5") p5Wipe();
   if (!opts || !opts.silent){
-    toast(skin === "glass" ? "已切换：液态玻璃" : "已切换：系统黑白", "ok");
+    toast("已切换：" + (SKIN_NAMES[skin] || skin), "ok");
     if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
   }
 }
@@ -2756,8 +3265,27 @@ function syncSkinUI(){
     el.setAttribute("aria-pressed", el.dataset.skinOpt === skin ? "true" : "false");
   });
   document.querySelectorAll("[data-skin-label]").forEach(el => {
-    el.textContent = skin === "glass" ? "液态玻璃" : "系统黑白";
+    el.textContent = SKIN_NAMES[skin] || "系统黑白";
   });
+}
+/* P5：品牌文案随皮肤切换（标题、浏览器标签） */
+function applyP5Brand(){
+  const on = currentSkin() === "p5";
+  const b = $("brandText");
+  if (b) b.textContent = on ? "心之告白" : "华中表白墙";
+  document.title = on ? "心之告白 · 表白墙" : "华中表白墙 · 校园社区";
+}
+/* P5：切换瞬间的全屏斜切擦除 */
+function p5Wipe(){
+  const old = document.getElementById("p5WipeLayer");
+  if (old) old.remove();
+  const w = document.createElement("div");
+  w.id = "p5WipeLayer";
+  w.className = "p5-wipe";
+  w.innerHTML = '<i class="a"></i><i class="b"></i><b>TAKE YOUR HEART</b>';
+  document.body.appendChild(w);
+  requestAnimationFrame(() => w.classList.add("run"));
+  setTimeout(() => { try { w.remove(); } catch (e) {} }, 820);
 }
 function renderThemeGrid(){
   const grid = $("themeGrid");
@@ -7185,6 +7713,7 @@ renderTypeFilterChips();
 document.documentElement.setAttribute("data-skin", currentSkin());
 applyCustomTheme(localStorage.getItem("custom_theme") || "system");
 syncSkinUI();
+applyP5Brand();
 updatePublishUI();
 updateNavActive();
 updateCounter();
